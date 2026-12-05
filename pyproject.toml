@@ -50,6 +50,26 @@ Security = "https://github.com/ellmos-ai/ellmos-tests/blob/master/SECURITY.md"
 "Marketing Log" = "https://github.com/ellmos-ai/ellmos-tests/blob/master/MARKETING-LOG.txt"
 "LLM Ready" = "https://github.com/ellmos-ai/ellmos-tests/blob/master/llms.txt"
 
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+include = ["system_diff_tests", "system_diff_tests.*"]
+exclude = ["system_diff_tests.testing.playwright", "system_diff_tests.testing.playwright.*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+system_diff_tests = [
+    "*.md",
+    "mapping/schema.sql",
+    "mapping/Templates/*.txt",
+    "testing/test_schema.sql",
+    "testing/e_tests/PROMPT_TEMPLATE.txt",
+    "testing/e_tests/AUFGABEN/*.txt",
+    "testing/profiles/*.json",
+    "testing/t_profiles/*.json",
+]
+
 [tool.ruff]
 line-length = 100
 target-version = "py310"
